@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-net-prober
+  namespace: observability
+  labels:
+    app.kubernetes.io/name: otel-net-prober
+    app.kubernetes.io/component: prober
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: otel-net-prober
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: otel-net-prober
+        app.kubernetes.io/component: prober
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: prober
+          image: otel-net-prober:local
+          imagePullPolicy: IfNotPresent
+          args:
+            - run
+            - --config
+            - /etc/otel-net-prober/config.yaml
+          env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otel-collector.observability.svc.cluster.local:4317
+            - name: PROBER_CLUSTER
+              value: k3s-dev
+            - name: PROBER_REGION
+              value: local
+          volumeMounts:
+            - name: config
+              mountPath: /etc/otel-net-prober
+              readOnly: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: config
+          configMap:
+            name: otel-net-prober-config

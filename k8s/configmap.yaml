@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-net-prober-config
+  namespace: observability
+  labels:
+    app.kubernetes.io/name: otel-net-prober
+data:
+  config.yaml: |
+    region: local
+    cluster: k3s-dev
+    default_interval_seconds: 15
+    default_timeout_seconds: 5
+    max_concurrency: 20
+
+    otel:
+      service_name: otel-net-prober
+      otlp_endpoint: http://otel-collector.observability.svc.cluster.local:4317
+      insecure: true
+      export_interval_ms: 10000
+
+    targets:
+      - name: kubernetes-dns
+        type: dns
+        target: kubernetes.default.svc.cluster.local
+        interval_seconds: 15
+        labels:
+          tier: control-plane
+
+      - name: cloudflare-dns
+        type: dns
+        target: cloudflare.com
+        interval_seconds: 15
+        labels:
+          tier: edge
+
+      - name: cloudflare-tcp-443
+        type: tcp
+        target: 1.1.1.1
+        port: 443
+        interval_seconds: 15
+        labels:
+          tier: network
+
+      - name: example-https
+        type: http
+        target: https://example.com
+        http_method: GET
+        expected_status: 200
+        interval_seconds: 30
+        labels:
+          tier: external
