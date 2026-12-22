@@ -1,0 +1,32 @@
+name: Feature Request
+description: Suggest a new probe type, telemetry signal, or enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make `otel-net-prober` more useful? Share the details below.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / Use Case
+      description: What monitoring or observability problem are you trying to solve?
+      placeholder: e.g., I want to alert before TLS certificates expire on internal endpoints.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired CLI behavior, config.yaml schema, or OTel metric/span attributes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any workarounds or alternative approaches you've considered.

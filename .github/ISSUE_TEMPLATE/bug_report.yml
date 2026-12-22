@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in otel-net-prober
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please fill in the details below so we can reproduce and fix it quickly.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear and concise description of what went wrong.
+      placeholder: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal command, config.yaml snippet (with any secrets redacted), or steps to reproduce.
+      placeholder: |
+        1. Run `otel-net-prober run --config config.yaml --once`
+        2. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Output
+      description: Paste any relevant structured JSON logs, stack traces, or OTel Collector output.
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: otel-net-prober Version / Image Tag
+      placeholder: e.g., v0.1.0 or ghcr.io/prafful13/otel-net-prober:latest
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Runtime Environment
+      options:
+        - Local Python (uv / pip)
+        - Docker / Docker Compose
+        - Kubernetes (k3s / kind / EKS / GKE)
+        - Other
+    validations:
+      required: true

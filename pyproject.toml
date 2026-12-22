@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "OpenTelemetry Synthetic Network & Service Prober with k3s Observability Stack"
 readme = "README.md"
 license = { text = "Apache-2.0" }
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 authors = [{ name = "Prafful" }]
 dependencies = [
     "httpx>=0.28.0",
@@ -18,6 +18,12 @@ dependencies = [
     "pydantic>=2.10.0",
     "pyyaml>=6.0.2",
 ]
+
+[project.urls]
+Homepage = "https://github.com/prafful13/otel-net-prober"
+Repository = "https://github.com/prafful13/otel-net-prober"
+Issues = "https://github.com/prafful13/otel-net-prober/issues"
+Changelog = "https://github.com/prafful13/otel-net-prober/blob/main/CHANGELOG.md"
 
 [project.scripts]
 otel-net-prober = "otel_net_prober.cli:main"
@@ -33,7 +39,7 @@ dev = [
 packages = ["src/otel_net_prober"]
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py311"
 line-length = 100
 src = ["src", "tests"]
 
