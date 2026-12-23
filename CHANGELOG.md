@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 - Multi-arch (`linux/amd64`, `linux/arm64`) GHCR container release workflow and PyPI Trusted Publisher workflow (`.github/workflows/release.yml`).
 - `CONTRIBUTING.md`, `CHANGELOG.md`, and GitHub issue templates for bug reports and feature requests.
